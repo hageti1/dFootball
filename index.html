@@ -305,6 +305,28 @@ input[type=text]{background:var(--panel2);border:1px solid var(--line);border-ra
 .cb .lv{display:block;pointer-events:none;transform:translate(var(--kx,0px),var(--ky,0px));transition:transform .12s ease-out}
 .ml .stage .btns .cb::before{inset:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);transform:translate(var(--kx,0px),var(--ky,0px));transition:transform .12s ease-out}
 .ml .stage .cb.chg{display:none!important}
+.tpitch{position:relative;width:100%;max-width:520px;aspect-ratio:3/4;margin:0 auto;border-radius:10px;background:repeating-linear-gradient(0deg,#1f6b3a 0 12.5%,#237a43 12.5% 25%);border:2px solid rgba(255,255,255,.55);overflow:hidden}
+.tpitch::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.4)}
+.tpitch::after{content:'';position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;border:2px solid rgba(255,255,255,.4);border-radius:50%;transform:translate(-50%,-50%)}
+.tc{position:absolute;transform:translate(-50%,-50%);width:15%;min-width:54px;aspect-ratio:3/4;border-radius:7px;border:2px solid var(--rc,#cbd5e1);background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(0,0,0,.62)),#2b3a47;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;font:inherit;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.tc b{font:800 clamp(15px,3.2vw,22px)/1 var(--fd)}
+.tc span{font:700 9px/1.3 var(--fd);opacity:.9}
+.tc em{font-style:normal;font-size:9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc.sel,.bc.sel{outline:3px solid #fff;box-shadow:0 0 14px #fff;z-index:3}
+.tc.bad span{color:#ff9aa6}
+.bench{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.bc{border-radius:8px;border:2px solid var(--rc);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.55)),#2b3a47;color:#fff;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font:inherit;cursor:pointer}
+.bc b{font:800 20px/1.1 var(--fd)}
+.bc small{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbanner .pick{display:none}
+.gcard{position:relative;width:170px;height:236px;margin:6px auto 14px;border-radius:12px;overflow:hidden;border:2px solid #ffd45a;background:linear-gradient(160deg,#7a4a00,#241400 70%);box-shadow:0 0 30px rgba(255,180,32,.35);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:10px;animation:gglow 2.4s ease-in-out infinite alternate}
+.gcard b{position:absolute;left:12px;top:8px;font:800 46px/1 var(--fd);color:#ffd45a}
+.gcard span{position:absolute;left:14px;top:56px;font:700 13px var(--fd);color:#fff}
+.gcard i{position:absolute;right:12px;top:12px;font:800 13px var(--fd);color:#2a1700;background:linear-gradient(90deg,#ffd45a,#ff9d2e);padding:2px 8px;border-radius:4px;font-style:normal}
+.gcard em{font-style:normal;font:700 16px/1.3 var(--fd);color:#fff;text-align:center;z-index:2}
+.gcard small{font-size:11px;color:#ffd45a}
+.gsil{position:absolute;left:50%;bottom:44px;width:110px;height:150px;transform:translateX(-50%);background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.28) 0 22%,transparent 23%),radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.22) 0 46%,transparent 47%)}
+@keyframes gglow{to{box-shadow:0 0 46px rgba(255,180,32,.6)}}
 .cb.drag .lv,.ml .stage .btns .cb.drag::before{transition:none}
 .cb.fnt{right:150px;bottom:150px;width:54px;height:54px;font-size:10px}
 .cb.chg{left:18px;bottom:150px;width:54px;height:54px;font-size:10px}
@@ -382,7 +404,11 @@ const FORMS={
  '4-4-2':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.43,[.12,.37,.63,.88]),...row('FW',.66,[.36,.64])],
  '4-3-3':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.42,[.25,.5,.75]),...row('FW',.66,[.2,.5,.8])],
  '3-5-2':[...row('DF',.2,[.25,.5,.75]),...row('MF',.43,[.1,.3,.5,.7,.9]),...row('FW',.66,[.36,.64])],
- '4-2-3-1':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.36,[.36,.64]),...row('MF',.53,[.2,.5,.8]),...row('FW',.69,[.5])]
+ '4-2-3-1':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.36,[.36,.64]),...row('MF',.53,[.2,.5,.8]),...row('FW',.69,[.5])],
+ '4-1-4-1':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.34,[.5]),...row('MF',.5,[.12,.37,.63,.88]),...row('FW',.69,[.5])],
+ '5-3-2':[...row('DF',.2,[.08,.29,.5,.71,.92]),...row('MF',.45,[.25,.5,.75]),...row('FW',.67,[.36,.64])],
+ '3-4-3':[...row('DF',.2,[.25,.5,.75]),...row('MF',.43,[.12,.37,.63,.88]),...row('FW',.66,[.2,.5,.8])],
+ '4-3-2-1':[...row('DF',.2,[.12,.37,.63,.88]),...row('MF',.4,[.25,.5,.75]),...row('MF',.55,[.35,.65]),...row('FW',.69,[.5])]
 };
 const ST=[['spd','SPD'],['sht','SHT'],['pas','PAS'],['def','DEF']];
 function mkPlayer(pos,b){
@@ -505,7 +531,7 @@ function migrate(s){
   return s;
 }
 function genPlayer(rar){
-  const p=mkPlayer(pick(['GK','DF','DF','DF','MF','MF','MF','FW','FW','FW']),RAR[rar].base);
+  const p=mkPlayer(gpos||pick(['GK','DF','DF','DF','MF','MF','MF','FW','FW','FW']),RAR[rar].base);
   if(rar==='UR')for(const k of ['spd','sht','pas','def','gk'])p[k]=Math.min(95,p[k]+3);
   p.rar=rar;if(rar==='SR'||rar==='UR')p.sk=pick(SKP[p.pos]);return p;
 }
@@ -522,7 +548,7 @@ function doPull(n,mode){
     if(n===10&&i===9&&!hasSR&&RO.indexOf(r)<2)r='SR';
     if(r==='UR')S.pity=0;
     if(RO.indexOf(r)>=2)hasSR=true;
-    const p=(r==='UR'&&Math.random()<.55)?fromPick(pickup()):genPlayer(r);let sold=0;
+    const p=(r==='UR'&&!gpos&&Math.random()<.55)?fromPick(pickup()):genPlayer(r);let sold=0;
     if(S.squad.length>=SQMAX){sold=RAR[r].sell;S.coins+=sold}else S.squad.push(p);
     out.push({p,sold});
   }
@@ -1290,15 +1316,15 @@ function mkHuman(p,m){
   const lum=rgbOf(kit).reduce((a,b)=>a+b,0)/3;
   const shirt=new MA({color:kit}),sock=new MA({color:kit});
   const shortsC=p.gk?'#111317':(p.t?'#f2f4f5':'#0b2233');
-  const shorts=new MA({color:shortsC}),boot=new MA({color:p.gk?'#ff3d6e':'#15191d'}),glove=new MA({color:p.gk?'#f5f5f5':skin.color});
-  const eye=new MA({color:'#15110d'});
+  const shorts=new MA({color:shortsC}),boot=new MA({color:p.gk?'#ff3d6e':({UR:'#ffcf3a',SR:'#b57cff'}[p.d.rar]||'#15191d')}),glove=new MA({color:p.gk?'#f5f5f5':skin.color});
+  const eye=new MA({color:'#15110d'});const trim=new MA({color:lum>150?'#222':'#fff'});
   const root=new G.Group(),body=new G.Group();root.add(body);
   const add=(par,geo,mat,x,y,z)=>{const o=new G.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o};
   const legs=[],arms=[];
   for(const s of [-1,1]){
     const lg=new G.Group();lg.position.set(s*3.9,25,0);body.add(lg);
     add(lg,new G.CylinderGeometry(3.9,3.5,11,10),shorts,0,-5,0);
-    add(lg,new G.CylinderGeometry(2.9,2.5,13,10),sock,0,-17,0);
+    add(lg,new G.CylinderGeometry(2.9,2.5,13,10),sock,0,-17,0);add(lg,new G.CylinderGeometry(3,2.9,1.6,10),trim,0,-12.4,0);
     add(lg,new G.BoxGeometry(4.4,3,9.5),boot,0,-24,1.8);
     legs.push(lg);
     const ar=new G.Group();ar.position.set(s*8.4,40.2,0);ar.rotation.z=s*.1;body.add(ar);
@@ -1314,6 +1340,8 @@ function mkHuman(p,m){
   const head=new G.Group();head.position.set(0,49,0);body.add(head);
   add(head,new G.SphereGeometry(4.8,16,12),skin,0,0,0).scale.set(.88,1.08,1);
   const cap=add(head,new G.SphereGeometry(5.05,16,10,0,6.283,0,1.75),hair,0,.4,-.5);cap.scale.set(.9,1.05,1.04);
+  {const hs=(h>>6)%5;if(hs===1)add(head,new G.CylinderGeometry(3.2,4.4,2.2,10),hair,0,4.4,0);else if(hs===2)add(head,new G.BoxGeometry(8.6,7,3.4),hair,0,-.5,-3.7);else if(hs===3)add(head,new G.BoxGeometry(2.2,3.6,8),hair,0,5.2,-.3)}
+  add(body,new G.TorusGeometry(2.7,.75,6,12),trim,0,43.2,.3).rotation.x=Math.PI/2;
   add(head,new G.SphereGeometry(.65,6,6),eye,-1.7,.5,4.3);add(head,new G.SphereGeometry(.65,6,6),eye,1.7,.5,4.3);
   const nm=new G.Mesh(new G.PlaneGeometry(7.5,7.5),new G.MeshBasicMaterial({map:numTexture(p.num,lum>150?'#111':'#fff'),transparent:true}));
   nm.position.set(0,35.5,-5.05);nm.rotation.y=Math.PI;body.add(nm);
@@ -1581,17 +1609,33 @@ function viewRecord(){
   S.history.forEach(x=>{const r=x.gf>x.ga?'W':x.gf<x.ga?'L':'D';h+='<div class="hist"><span class="wdl '+r+'">'+r+'</span><span style="flex:1;min-width:0">'+(x.on?'[オンライン] ':'')+'vs '+esc(x.opp)+' <span class="muted">第'+x.season+'シーズン</span></span><b style="font:700 18px var(--fd)">'+x.gf+' - '+x.ga+'</b></div>'});
   return h+'</section>';
 }
+let tSel=null,gpos='';
+function teamPitch(){
+  const sl=[{x:.03,y:.5,r:'GK'},...FORMS[S.form]];
+  const pls=S.lineup.map(id=>S.squad.find(p=>p.id===id)).filter(Boolean);
+  const avg=pls.length?Math.round(pls.reduce((a,p)=>a+ovr(p),0)/pls.length):0;
+  let h='<div class="row" style="justify-content:space-between;margin-bottom:8px"><b>チーム総合力 '+avg+'</b><span class="muted" style="font-size:12px">選手をタップ→入れ替える選手をタップ</span></div><div class="tpitch">';
+  sl.forEach((q,i)=>{const p=S.squad.find(x=>x.id===S.lineup[i]);if(!p)return;
+    const top=90-(q.x-.03)/.66*80,left=Math.max(9,Math.min(91,q.y*100)),bad=p.pos!==q.r;
+    h+='<button class="tc'+(tSel&&tSel.s===i?' sel':'')+(bad?' bad':'')+'" style="left:'+left+'%;top:'+top+'%;--rc:'+RAR[p.rar].c+'" data-act="tslot" data-i="'+i+'"><b>'+ovr(p)+'</b><span>'+q.r+(bad?'('+p.pos+')':'')+'</span><em>'+esc(p.name.split(' ').pop())+'</em></button>'});
+  h+='</div><h3 style="margin:16px 0 0">控え選手</h3><div class="bench">';
+  const on=new Set(S.lineup);
+  [...S.squad].filter(p=>!on.has(p.id)).sort((a,b)=>ovr(b)-ovr(a)).forEach(p=>{
+    h+='<button class="bc'+(tSel&&tSel.b===p.id?' sel':'')+'" style="--rc:'+RAR[p.rar].c+'" data-act="tbench" data-id="'+p.id+'"><b>'+ovr(p)+'</b><small>'+p.pos+' '+esc(p.name)+'</small></button>'});
+  return h+'</div>';
+}
+function gBannerHtml(pk){
+  const P=[['','ピックアップ'],['FW','FW指名'],['MF','MF指名'],['DF','DF指名'],['GK','GK指名']];
+  let h='<div class="row" style="margin:12px 0">'+P.map(([k,t])=>'<button class="btn sm'+(gpos===k?' on':'')+'" data-act="gpos" data-p="'+k+'">'+t+'</button>').join('')+'</div>';
+  if(!gpos)return h+'<div class="gcard"><div class="gsil"></div><b>'+ovr(pk)+'</b><span>'+pk.pos+'</span><i>UR</i><em>'+esc(pk.name)+'<br><small>'+(SK[pk.sk]||'')+'</small></em></div>';
+  return h+'<div class="gcard"><div class="gsil"></div><b>??</b><span>'+gpos+'</span><i>UR</i><em>'+gpos+'指名ガチャ<br><small>'+gpos+'の選手だけが出ます</small></em></div>';
+}
 let relId=null;
 function viewTeam(){
   let h='<div class="grid"><section class="panel"><h2>スターティング11</h2><div class="row" style="margin-bottom:12px">'
    +Object.keys(FORMS).map(k=>'<button class="btn sm'+(S.form===k?' on':'')+'" data-act="form" data-f="'+k+'">'+k+'</button>').join('')
-   +'<button class="btn sm" data-act="auto">おまかせ</button></div>'+formSvg()+'<div style="display:grid;gap:8px;margin-top:12px">';
-  const lab=['GK',...FORMS[S.form].map(x=>x.r)];
-  lab.forEach((r,i)=>{
-    h+='<div class="row" style="flex-wrap:nowrap"><span class="tag '+r+'" style="flex:none">'+r+'</span><select data-act="lineup" data-i="'+i+'" aria-label="'+r+'の選手">'
-      +S.squad.map(p=>'<option value="'+p.id+'"'+(S.lineup[i]===p.id?' selected':'')+'>'+esc(p.name)+' ('+p.pos+' '+ovr(p)+')</option>').join('')+'</select></div>';
-  });
-  h+='</div></section><section class="panel"><h2>スカウト</h2><p class="muted">レア度の高い選手はガチャで出ます。ここでは通常の選手を獲得できます(最大 '+SQMAX+' 人)。</p><button class="btn" data-act="scout"'+(S.coins<300||S.squad.length>=SQMAX?' disabled':'')+'>選手を探す 300 C</button><p class="muted" style="margin:10px 0 0">所属 '+S.squad.length+' / '+SQMAX+' 人</p></section></div>';
+   +'<button class="btn sm" data-act="auto">おまかせ</button></div>'+teamPitch();
+  h+='</section><section class="panel"><h2>スカウト</h2><p class="muted">レア度の高い選手はガチャで出ます。ここでは通常の選手を獲得できます(最大 '+SQMAX+' 人)。</p><button class="btn" data-act="scout"'+(S.coins<300||S.squad.length>=SQMAX?' disabled':'')+'>選手を探す 300 C</button><p class="muted" style="margin:10px 0 0">所属 '+S.squad.length+' / '+SQMAX+' 人</p></section></div>';
   h+='<section class="panel" style="margin-top:16px"><h2>選手一覧</h2><p class="muted" style="margin-top:0">＋ を押すと能力が2上がります(費用は能力値が高いほど増えます)。</p>';
   [...S.squad].sort((a,b)=>ovr(b)-ovr(a)).forEach(p=>{
     h+='<div class="pl"><div class="nm"><span class="rar '+p.rar+'">'+p.rar+'</span><span class="tag '+p.pos+'">'+p.pos+'</span>'+(editId===p.id?'<span class="pe"><input type="text" id="pn" maxlength="14" value="'+esc(p.name)+'" aria-label="選手名"><button class="btn sm" data-act="pname" data-id="'+p.id+'">保存</button></span>':esc(p.name)+' <button class="plus" data-act="pedit" data-id="'+p.id+'" aria-label="名前を変更">名前</button>')+'<div class="muted" style="font-size:11px;font-weight:400">'+(p.nat?p.nat+' ・ ':'')+p.age+'歳 ・ '+p.ht+'cm ・ Lv'+p.lv+(p.sk?' ・ '+SK[p.sk]:'')+(S.lineup.includes(p.id)?' ・先発':'')+'</div></div><div class="ovr">'+ovr(p)+'</div>';
@@ -2124,7 +2168,10 @@ document.addEventListener('click',e=>{
   else if(a==='play')play();
   else if(a==='diff'){S.diff=+el.dataset.d;save();render()}
   else if(a==='newseason'){S.season++;newSeason(S);save();render()}
-  else if(a==='form'){S.form=el.dataset.f;save();render()}
+  else if(a==='form'){S.form=el.dataset.f;tSel=null;save();render()}
+  else if(a==='tslot'){const i=+el.dataset.i;if(!tSel)tSel={s:i};else if(tSel.s!==undefined){if(tSel.s!==i){const t=S.lineup[i];S.lineup[i]=S.lineup[tSel.s];S.lineup[tSel.s]=t}tSel=null;save()}else{S.lineup[i]=tSel.b;tSel=null;save()}render()}
+  else if(a==='tbench'){const id=el.dataset.id;if(tSel&&tSel.s!==undefined){S.lineup[tSel.s]=id;tSel=null;save()}else tSel=(tSel&&tSel.b===id)?null:{b:id};render()}
+  else if(a==='gpos'){gpos=el.dataset.p;render()}
   else if(a==='auto'){autoLineup(S);save();render()}
   else if(a==='prel1'){relId=el.dataset.id;render()}
   else if(a==='prel0'){relId=null;render()}
@@ -2201,7 +2248,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='cc'&&S){S.col
 function viewGacha(){
   const free=S.lastFree!==today(),full=S.squad.length>=SQMAX,left=Math.max(0,40-S.pity),pk=pickup();
   return '<section class="gbanner"><h2 style="margin-bottom:4px">スカウトガチャ</h2><p class="muted" style="margin:0">架空の選手が加入します。選手の能力・年齢・身長はそれぞれ異なります。SR以上は固有スキルを持ちます。</p>'
-   +'<div class="pick"><div class="o">'+ovr(pk)+'</div><div style="min-width:0"><div class="muted" style="font-size:12px">今週のピックアップ(URの55%)</div><div style="font:700 20px var(--fd);letter-spacing:.04em"><span class="rar UR">UR</span><span class="tag '+pk.pos+'">'+pk.pos+'</span>'+esc(pk.name)+'</div><div class="muted" style="font-size:12px"><span class="sk">'+SK[pk.sk]+'</span> '+SKD[pk.sk]+' ・ '+(pk.nat?pk.nat+' / ':'')+pk.age+'歳 / '+pk.ht+'cm</div></div></div>'
+   +gBannerHtml(pk)+'<div class="pick"><div class="o">'+ovr(pk)+'</div><div style="min-width:0"><div class="muted" style="font-size:12px">今週のピックアップ(URの55%)</div><div style="font:700 20px var(--fd);letter-spacing:.04em"><span class="rar UR">UR</span><span class="tag '+pk.pos+'">'+pk.pos+'</span>'+esc(pk.name)+'</div><div class="muted" style="font-size:12px"><span class="sk">'+SK[pk.sk]+'</span> '+SKD[pk.sk]+' ・ '+(pk.nat?pk.nat+' / ':'')+pk.age+'歳 / '+pk.ht+'cm</div></div></div>'
    +'<div class="rates"><span><i class="rar UR">UR</i>3%</span><span><i class="rar SR">SR</i>14%</span><span><i class="rar R">R</i>33%</span><span><i class="rar N">N</i>50%</span></div>'
    +'<div class="muted" style="font-size:12px">URまで あと '+left+' 回(40回目で確定) ・ ガチャチケット '+S.tickets+' 枚</div><div class="pity"><i style="width:'+Math.min(100,S.pity/40*100)+'%"></i></div>'
    +'<div class="row" style="margin-top:16px"><button class="btn pri" data-act="gfree"'+(free?'':' disabled')+'>'+(free?'今日の無料 1回':'無料は明日また')+'</button><button class="btn pri" data-act="g1"'+(S.coins<PRICE1?' disabled':'')+'>1回 '+PRICE1+' C</button><button class="btn pri" data-act="g10"'+(S.coins<PRICE10?' disabled':'')+'>10回 '+PRICE10+' C</button></div>'
